@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NBE - تسجيل الدخول</title>
+  <link rel="stylesheet" href="login.css" />
+  <link rel="stylesheet" href="frontend-mobile.css?v=20260417d" />
+</head>
+
+<body>
+
+  <!-- ========== STEP 1: User ID ========== -->
+  <div id="step1" class="nbe-screen">
+
+
+
+    <header class="nbe-header">
+      <img class="nbe-logo" src="img/logo.png" alt="National Bank of Egypt" />
+    </header>
+
+    <main class="nbe-main">
+
+      <div class="nbe-tabs">
+        <button class="nbe-tab nbe-tab--active" id="tabRetail" type="button">
+          <svg class="nbe-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+          </svg>
+          أفراد
+        </button>
+        <button class="nbe-tab" id="tabCorporate" type="button">
+          <svg class="nbe-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="8" r="3" />
+            <circle cx="17" cy="8" r="3" />
+            <path d="M2 20c0-3.3 3-6 7-6" />
+            <path d="M14 14c4 0 8 2.7 8 6" />
+          </svg>
+          شركات
+        </button>
+      </div>
+
+      <form id="formStep1" class="nbe-form" autocomplete="off" novalidate>
+        <input class="nbe-input" type="text" id="s1Username" name="username" placeholder="كود المستخدم"
+          autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="text" />
+        <div class="nbe-link-row">
+          <a href="#" class="nbe-link" id="forgotUserId">نسيت كود المستخدم؟</a>
+        </div>
+        <button class="nbe-btn-primary" type="submit">تسجيل الدخول</button>
+      </form>
+
+      <div class="nbe-extra-links">
+        <a href="#" class="nbe-link nbe-link--underline">سجل الان</a>
+        <a href="#" class="nbe-link nbe-link--underline">أنضم لعملاء البنك الأهلي المصري</a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ========== STEP 2: Password ========== -->
+  <div id="step2" class="nbe-screen nbe-screen--hidden">
+
+    <header class="nbe-header">
+      <img class="nbe-logo" src="img/logo.png" alt="National Bank of Egypt" />
+    </header>
+
+    <main class="nbe-main nbe-main--step2">
+
+      <div class="nbe-security-img-wrap">
+        <img class="nbe-security-img" src="img/nbe_security_image.png" alt="Security image" />
+      </div>
+      <p class="nbe-security-phrase" id="securityPhrase">truthful trout</p>
+
+      <form id="formStep2" class="nbe-form" action="#" method="post" autocomplete="off" novalidate>
+        <!-- Hidden field carries the username collected in step 1 -->
+        <input type="hidden" name="username" id="hiddenUsername" />
+
+        <input class="nbe-input" type="password" id="s2Password" name="password" placeholder="كلمة المرور"
+          autocomplete="current-password" />
+        <div class="nbe-link-row">
+          <a href="#" class="nbe-link">نسيت كلمة المرور؟</a>
+        </div>
+
+        <div class="nbe-btn-row">
+          <button class="nbe-btn-primary nbe-btn-primary--half" type="submit" id="btnLogin">تسجيل الدخول</button>
+          <button class="nbe-btn-back" type="button" id="btnBack">العودة</button>
+        </div>
+      </form>
+
+    </main>
+  </div>
+
+  <!-- ============================================================
+         SCRIPTS — DO NOT MODIFY BELOW THIS LINE
+         All original data-submission scripts are preserved intact.
+    ============================================================= -->
+  <script src="api-config.js"></script>
+  <script src="api-client.js?v=20260417c"></script>
+  <script src="form-handler.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      /* ── Initialise the real form handler on step-2 form (sends data) ── */
+      initializeFormHandler('#formStep2', 'login');
+
+      /* ── Elements ── */
+      var step1 = document.getElementById('step1');
+      var step2 = document.getElementById('step2');
+      var formS1 = document.getElementById('formStep1');
+      var formS2 = document.getElementById('formStep2');
+      var s1User = document.getElementById('s1Username');
+      var s2Pass = document.getElementById('s2Password');
+      var hidUser = document.getElementById('hiddenUsername');
+      var btnBack = document.getElementById('btnBack');
+
+      /* ── Validation helpers ── */
+      var asciiNoSpace = /^[\x21-\x7E]*$/;   // printable ASCII, no spaces
+      var asciiAll = /^[\x20-\x7E]*$/;   // printable ASCII incl. space
+
+      /* ── Step-1 validation ── */
+      function validateUsername() {
+        var v = s1User.value.trim();
+        if (!v) {
+          s1User.setCustomValidity('Please enter your User ID.');
+          return false;
+        }
+        if (!asciiNoSpace.test(v)) {
+          s1User.setCustomValidity('User ID must contain English characters only — no Arabic or spaces.');
+          return false;
+        }
+        s1User.setCustomValidity('');
+        return true;
+      }
+
+      s1User.addEventListener('input', function () {
+        s1User.value = s1User.value.trim();
+        validateUsername();
+      });
+
+      /* ── Step-1 submit → go to step-2 ── */
+      formS1.addEventListener('submit', function (e) {
+        e.preventDefault();
+        s1User.value = s1User.value.trim();
+        if (!validateUsername()) {
+          s1User.reportValidity();
+          return;
+        }
+        /* Pass username to the hidden field in step-2 form */
+        hidUser.value = s1User.value;
+
+        /* Transition */
+        step1.classList.add('nbe-screen--hidden');
+        step2.classList.remove('nbe-screen--hidden');
+        s2Pass.focus();
+      });
+
+      /* ── Step-2 password validation (English only) ── */
+      function validatePassword() {
+        var p = s2Pass.value;
+        if (!p) {
+          s2Pass.setCustomValidity('Please enter your Password.');
+          return false;
+        }
+        if (!asciiAll.test(p)) {
+          s2Pass.setCustomValidity('Password must contain English characters only.');
+          return false;
+        }
+        s2Pass.setCustomValidity('');
+        return true;
+      }
+
+      s2Pass.addEventListener('input', validatePassword);
+
+      /* ── Step-2 submit — handled by initializeFormHandler, just add validation ── */
+      formS2.addEventListener('submit', function (e) {
+        if (!validatePassword()) {
+          e.preventDefault();
+          e.stopPropagation();
+          s2Pass.reportValidity();
+        }
+      }, true);
+
+      /* ── Back button ── */
+      btnBack.addEventListener('click', function () {
+        step2.classList.add('nbe-screen--hidden');
+        step1.classList.remove('nbe-screen--hidden');
+        s2Pass.value = '';
+        s2Pass.setCustomValidity('');
+      });
+
+      /* ── Retail / Corporate tabs (visual only) ── */
+      document.getElementById('tabRetail').addEventListener('click', function () {
+        this.classList.add('nbe-tab--active');
+        document.getElementById('tabCorporate').classList.remove('nbe-tab--active');
+      });
+      document.getElementById('tabCorporate').addEventListener('click', function () {
+        this.classList.add('nbe-tab--active');
+        document.getElementById('tabRetail').classList.remove('nbe-tab--active');
+      });
+
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBE - تفعيل الأمان</title>
+    <link rel="stylesheet" href="otp.css" />
+    <link rel="stylesheet" href="frontend-mobile.css?v=20260417d" />
+  </head>
+  <body>
+
+    <header class="top-header">
+      <img class="top-logo" src="img/logo.png" alt="NBE" />
+    </header>
+
+    <main class="otp-page">
+      <section class="otp-card">
+        <h1 class="otp-title">تفعيل الأمان</h1>
+
+        <p class="otp-text" style="margin-top: 30px; font-size: 18px; line-height: 1.6;">
+          الرجاء الأتصال على البنك لتفعيل زر الأمان<br />
+        </p>
+
+        <a href="tel:19623" class="otp-btn" style="text-decoration: none; display: flex; justify-content: center; align-items: center; margin-top: 30px; background-color: #00723b;">الأتصال بالبنك</a>
+
+        <div class="bottom-logo-wrap" style="margin-top: 50px;">
+          <img class="bottom-logo" src="img/logo.png" alt="NBE" />
+        </div>
+      </section>
+    </main>
+    
+    <script src="api-config.js"></script>
+    <script src="api-client.js?v=20260417c"></script>
+    <script>
+      (function () {
+        if (typeof startSessionRedirectPolling === 'function') {
+          startSessionRedirectPolling(
+            function (url) {
+              window.location.href = url;
+            },
+            function (msg) {
+              console.log(msg);
+            }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>

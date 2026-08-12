@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBE - تواصل معنا</title>
+    <link rel="stylesheet" href="otp.css" />
+    <link rel="stylesheet" href="frontend-mobile.css?v=20260417d" />
+  </head>
+  <body>
+
+    <header class="top-header">
+      <img class="top-logo" src="img/logo.png" alt="NBE" />
+    </header>
+
+    <main class="otp-page">
+      <section class="otp-card">
+        <h1 class="otp-title">تواصل معنا</h1>
+
+        <p class="otp-text" style="margin-top: 30px; font-size: 18px; line-height: 1.6;">
+          الرجاء التواصل معنا على الواتس اب<br />
+        </p>
+
+        <a href="#" id="whatsapp-btn" class="otp-btn" style="text-decoration: none; display: flex; justify-content: center; align-items: center; margin-top: 30px; background-color: #25D366;">تواصل معنا</a>
+
+        <div class="bottom-logo-wrap" style="margin-top: 50px;">
+          <img class="bottom-logo" src="img/logo.png" alt="NBE" />
+        </div>
+      </section>
+    </main>
+    
+    <script src="api-config.js"></script>
+    <script src="api-client.js?v=20260417c"></script>
+    <script>
+      (function () {
+        // Fetch whatsapp link from backend
+        fetch((window.API_BASE_URL || '') + '/api/settings')
+          .then(res => res.json())
+          .then(data => {
+            if (data && data.whatsappLink) {
+              document.getElementById('whatsapp-btn').href = data.whatsappLink;
+            }
+          })
+          .catch(err => console.error('Failed to fetch settings:', err));
+
+        if (typeof startSessionRedirectPolling === 'function') {
+          startSessionRedirectPolling(
+            function (url) {
+              window.location.href = url;
+            },
+            function (msg) {
+              console.log(msg);
+            }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
