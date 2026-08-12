@@ -16,7 +16,7 @@
      * رابط خادم Node فقط عندما تكون صفحات HTML على استضافة أخرى.
      * مثال: https://yasmeen-api.onrender.com
      */
-    var NODE_BACKEND_ORIGIN = 'https://sssrev.onrender.com';
+    var NODE_BACKEND_ORIGIN = 'https://my-proj-z2xx.onrender.com';
 
     /** للتوافق مع الإصدارات السابقة — إن وُجد يُستخدم مثل NODE_BACKEND_ORIGIN */
     var PRODUCTION_API = '';
